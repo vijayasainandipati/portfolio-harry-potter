@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Magical Harry Potter Theme - Dark Enchanted Palette */
+    --background: 0 0% 5%;
+    --foreground: 43 74% 85%;
+
+    --card: 0 0% 8%;
+    --card-foreground: 43 74% 85%;
+
+    --popover: 0 0% 8%;
+    --popover-foreground: 43 74% 85%;
+
+    /* Hogwarts Gold - Primary magical accent */
+    --primary: 43 74% 49%;
+    --primary-foreground: 0 0% 5%;
+    --primary-glow: 43 100% 60%;
+
+    /* Burgundy Magic - Deep mystical red */
+    --secondary: 345 100% 25%;
+    --secondary-foreground: 43 74% 85%;
+    --secondary-glow: 345 100% 40%;
+
+    /* Ravenclaw Royal Blue */
+    --accent: 225 73% 57%;
+    --accent-foreground: 43 74% 85%;
+    --accent-glow: 225 90% 70%;
+
+    /* Slytherin Green for special effects */
+    --magic-green: 120 100% 40%;
+    --magic-green-glow: 120 100% 60%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 43 20% 55%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 43 74% 85%;
+
+    --border: 43 30% 20%;
+    --input: 0 0% 12%;
+    --ring: 43 74% 49%;
+
+    --radius: 0.5rem;
+
+    /* Magical gradients */
+    --gradient-magic: linear-gradient(135deg, hsl(43 74% 49%), hsl(345 100% 35%));
+    --gradient-spell: linear-gradient(180deg, hsl(225 73% 57%), hsl(345 100% 25%));
+    --gradient-enchanted: linear-gradient(135deg, hsl(0 0% 8%), hsl(43 30% 15%));
+
+    /* Magical glows and shadows */
+    --glow-gold: 0 0 30px hsl(43 100% 60% / 0.5), 0 0 60px hsl(43 100% 50% / 0.3);
+    --glow-spell: 0 0 20px hsl(225 90% 70% / 0.6);
+    --glow-magic: 0 0 25px hsl(345 100% 50% / 0.5);
+    
+    --shadow-enchanted: 0 10px 40px hsl(0 0% 0% / 0.8);
+    --shadow-floating: 0 20px 60px hsl(43 74% 49% / 0.2);
+
+    /* Parchment texture overlay */
+    --parchment-overlay: linear-gradient(
+      90deg,
+      hsl(43 30% 15% / 0.05) 0%,
+      transparent 50%,
+      hsl(43 30% 15% / 0.05) 100%
+    );
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-serif;
+    background-image: 
+      radial-gradient(circle at 20% 50%, hsl(43 74% 49% / 0.03) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, hsl(345 100% 25% / 0.03) 0%, transparent 50%);
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, hsl(var(--primary)), hsl(var(--secondary)));
+    border-radius: 5px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary));
+  }
+}
+
+@layer utilities {
+  /* Magical text effects */
+  .text-magical {
+    @apply bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent;
+  }
+
+  .text-glow-gold {
+    text-shadow: var(--glow-gold);
+  }
+
+  .text-glow-spell {
+    text-shadow: var(--glow-spell);
+  }
+
+  /* Parchment effect */
+  .parchment {
+    background: linear-gradient(135deg, hsl(43 30% 12%), hsl(43 20% 8%));
+    border: 2px solid hsl(var(--primary) / 0.3);
+    box-shadow: 
+      inset 0 0 60px hsl(43 74% 30% / 0.1),
+      0 0 20px hsl(0 0% 0% / 0.5);
+    position: relative;
+  }
+
+  .parchment::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--parchment-overlay);
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  /* Magical glow effects */
+  .glow-enchanted {
+    box-shadow: var(--glow-gold);
+  }
+
+  .glow-spell {
+    box-shadow: var(--glow-spell);
+  }
+
+  /* Floating animation */
+  .float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  /* Spell sparkle animation */
+  .sparkle {
+    animation: sparkle 2s ease-in-out infinite;
+  }
+
+  @keyframes sparkle {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.5;
+      transform: scale(1.1);
+    }
+  }
+
+  /* Candle flicker */
+  .flicker {
+    animation: flicker 2s ease-in-out infinite;
+  }
+
+  @keyframes flicker {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.8;
+    }
+  }
+
+  /* Magical reveal */
+  .reveal {
+    animation: reveal 1s ease-out forwards;
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
